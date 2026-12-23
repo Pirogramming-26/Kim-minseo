@@ -1,0 +1,131 @@
+body {background:#000; color:#fff;}
+.inner {
+    max-width:1120px; margin:0 auto;
+    display:flex; justify-content:space-between;
+    align-items:center;
+}
+.arrow {
+    display:inline-block; width:6px; height:6px;
+    margin:0 4px 2px 6px;
+    border-top:1.5px solid #fff; border-right:1.5px solid #fff;
+    transform:rotate(45deg);
+}
+
+header {
+    position:fixed; top:0; left:0; z-index:10;
+    width:100%; padding:0 40px;
+    background:linear-gradient(#000 40%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,0));
+}
+header .inner {height:90px;}
+header h1 img {width:40px;}
+.menu {display:flex; gap:16px;}
+.menu li {padding:5px;}
+.menu li a {font-size:18px; font-weight:500;}
+.menu li a.on {color:#0bec12;}
+.menu_btn {display:none;}
+
+main {max-width:1200px; margin:0 auto; padding:90px 40px 40px;}
+.title {
+    position:relative; height:40px; margin-bottom:16px;
+    display:flex; justify-content:center; align-items:center;
+}
+.title h2 {font-size:22px;}
+.title .prev {position:absolute; right:0;}
+
+.card_list {
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+}
+.card {
+    position:relative; padding:16px;
+    background:#333; border-radius:10px;
+    transition:0.3s;
+}
+.card p {margin-top:16px; line-height:20px; word-break:keep-all;}
+.profile {display:flex; gap:16px;}
+.profile_img {
+    width:70px; height:70px; flex-shrink:0;
+    border-radius:50%;
+    overflow:hidden;
+}
+.profile_img img {
+    width:100%; height:100%; object-fit:cover;
+    transition:0.3s;
+}
+.profile_text {
+    display:flex; flex-flow:column nowrap; gap:9px;
+    justify-content:center; align-items:flex-start;
+}
+.profile_text h3 {font-size:18px;}
+.major {
+    padding:6px 8px; border-radius:5px;
+    background:#2188b6; font-size:14px;
+}
+.major.non {background:#c54422;}
+
+.card_menu {
+    position:absolute; top:16px; right:16px;
+    width:20px; height:20px;
+    display:flex; flex-flow:column nowrap;
+    justify-content:space-around;
+}
+.card_menu span {
+    width:20px; height:2px;
+    background:rgba(236,236,236,0.467);
+    transition:0.3s;
+}
+
+.card:hover {transform:translateY(-2px);}
+.card:hover .profile_img img {transform:scale(1.1);}
+.card:hover .card_menu span:nth-child(1) {width:10px;}
+.card:hover .card_menu span:nth-child(3) {width:10px; margin-left:10px;}
+
+footer {background:#333;}
+footer .inner {max-width:1200px; padding:40px; justify-content:flex-start;}
+.contact {
+    padding-right:100px;
+    display:flex; flex-flow:column nowrap; gap:10px;
+}
+.rule {height:30px; line-height:30px; font-size:14px;}
+.sns {display:flex; gap:10px;}
+.icon {
+    width:30px; height:30px; flex-shrink:0;
+    display:flex; justify-content:center; align-items:center;
+    background:#000; border-radius:50%;
+}
+.icon img {width:21px;}
+.mail {display:flex; align-items:center; gap:10px; font-size:14px;}
+.footer_menu {flex:1; display:flex; justify-content:center;}
+.footer_menu li {padding:0 20px; border-right:1px solid #606060; font-size:14px;}
+.footer_menu li:last-child {border-right:0;}
+.footer_menu li a {font-size:14px;}
+.copyright {
+    padding:16px 40px; background:#292929; color:#d5d5d5;
+    font-size:12px; text-align:center;
+}
+
+@media (max-width:1100px) {
+    footer .inner {flex-flow:column nowrap;}
+    .contact {padding:0 0 40px;}
+}
+
+@media (max-width:800px) {
+    header .inner {height:70px;}
+    header h1 img {width:30px;}
+    .menu {display:none;}
+    .menu_btn {display:flex; flex-flow:column nowrap; gap:6px; width:30px;}
+    .menu_btn span {height:3px; background:#fff;}
+    .menu_btn span:nth-child(1) {width:50%;}
+    .menu_btn span:nth-child(3) {width:75%;}
+
+    main {padding-top:70px;}
+    .card_list {grid-template-columns:repeat(2, 1fr);}
+}
+
+@media (max-width:600px) {
+    header {padding:0 16px;}
+    main {padding:70px 16px 40px;}
+    .card_list {grid-template-columns:1fr;}
+    .footer_menu {display:none;}
+    .contact {padding:0;}
+}
