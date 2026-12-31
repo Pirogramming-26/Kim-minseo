@@ -1,0 +1,114 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: sans-serif;
+  color: #222;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  padding: 0 16px 20px;
+  border-bottom: 1px solid #ccc;
+  font-size: 24px;
+}
+
+header strong {
+  color: #e0245e;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+form {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+select, input, button {
+  margin-right: 12px;
+  padding: 5px 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: white;
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.card {
+  padding: 16px;
+  background: #eee;
+  border-radius: 4px;
+}
+
+.card h3 {
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+.card p, .info p {
+  margin: 10px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.card b, .info b {
+  color: #222;
+}
+
+.poster {
+  width: 130px;
+  height: 175px;
+  margin: 0 auto;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  color: white;
+  background: linear-gradient(#2c3e50, #111);
+}
+
+.detail {
+  display: flex;
+  gap: 20px;
+  padding: 12px;
+  background: #f6f6f6;
+}
+
+.detail .poster {
+  margin: 0;
+}
+
+.info a {
+  color: #e0245e;
+  text-decoration: underline;
+}
+
+.content {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: #eee;
+  font-size: 14px;
+}
+
+.sub {
+  font-size: 14px;
+  font-weight: normal;
+  color: #666;
+}
