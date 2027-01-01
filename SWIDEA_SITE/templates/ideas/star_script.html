@@ -1,0 +1,19 @@
+<script>
+  document.querySelectorAll('.star-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      {% if user.is_authenticated %}
+      fetch(btn.dataset.url, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+      })
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+          btn.querySelector('.star-icon').textContent = data.is_starred ? '★' : '☆';
+          btn.querySelector('.star-count').textContent = data.star_count;
+        });
+      {% else %}
+      location.href = "{% url 'login' %}?next={{ request.get_full_path|urlencode:'' }}";
+      {% endif %}
+    });
+  });
+</script>
