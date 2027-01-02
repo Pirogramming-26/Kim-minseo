@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="title-row">
+  <h1>{{ idea.title }}</h1>
+  <button type="button" class="star-btn" data-url="{% url 'idea-star' idea.pk %}" aria-label="찜하기">
+    <span class="star-icon">{% if is_starred %}★{% else %}☆{% endif %}</span>
+    <span class="star-count">{{ star_count }}</span>
+  </button>
+</div>
+
+<img src="{{ idea.image.url }}" alt="{{ idea.title }}" class="detail-image">
+
+<p>관심도: {{ idea.interest }}</p>
+<p>
+  예상 개발툴:
+  {% if idea.devtool %}
+    <a href="{% url 'devtool-detail' idea.devtool.pk %}" class="link">{{ idea.devtool.name }}</a>
+  {% else %}
+    없음 (삭제된 개발툴)
+  {% endif %}
+</p>
+<p class="meta">등록일: {{ idea.created_at|date:"Y-m-d H:i" }}</p>
+<div class="content">{{ idea.content }}</div>
+
+<div class="buttons">
+  <a href="{% url 'idea-list' %}" class="btn btn-gray">목록</a>
+  <a href="{% url 'idea-update' idea.pk %}" class="btn">수정</a>
+  <form action="{% url 'idea-delete' idea.pk %}" method="post" onsubmit="return confirm('정말 삭제하시겠습니까?')">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-red">삭제</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block script %}
+{% include "ideas/star_script.html" %}
+{% endblock %}

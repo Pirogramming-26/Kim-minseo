@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWIDEA</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{% url 'idea-list' %}" class="logo">SWIDEA</a>
+    <div class="menu">
+      <a href="{% url 'idea-list' %}">아이디어 목록</a>
+      <a href="{% url 'idea-create' %}">아이디어 등록</a>
+      <a href="{% url 'devtool-list' %}">개발툴 목록</a>
+      <a href="{% url 'devtool-create' %}">개발툴 등록</a>
+    </div>
+    <div class="menu">
+      {% if user.is_authenticated %}
+        <span>{{ user.nickname|default:user.username }}님</span>
+        <form action="{% url 'logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-gray">로그아웃</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">로그인</a>
+        <a href="{% url 'signup' %}">회원가입</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="container">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  {% block script %}
+  {% endblock %}
+</body>
+</html>

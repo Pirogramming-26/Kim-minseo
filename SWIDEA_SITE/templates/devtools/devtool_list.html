@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="title-row">
+  <h1>개발툴 목록</h1>
+  <a href="{% url 'devtool-create' %}" class="btn">+ 개발툴 등록</a>
+</div>
+
+<ul class="list">
+  {% for devtool in devtools %}
+  <li>
+    <a href="{% url 'devtool-detail' devtool.pk %}" class="link">{{ devtool.name }}</a>
+    <span class="meta">{{ devtool.kind }}</span>
+  </li>
+  {% empty %}
+  <li>등록된 개발툴이 없습니다.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

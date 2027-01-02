@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="title-row">
+  <h1>아이디어 목록</h1>
+  <form method="get">
+    <select name="sort" onchange="this.form.submit()">
+      <option value="latest" {% if sort == 'latest' %}selected{% endif %}>최신순</option>
+      <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>등록순</option>
+      <option value="name" {% if sort == 'name' %}selected{% endif %}>이름순</option>
+      <option value="star" {% if sort == 'star' %}selected{% endif %}>찜하기순</option>
+      <option value="interest" {% if sort == 'interest' %}selected{% endif %}>관심도순</option>
+    </select>
+  </form>
+</div>
+
+<div class="cards">
+  {% for idea in ideas %}
+  <div class="card">
+    <div class="thumbnail">
+      <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+      <button type="button" class="star-btn" data-url="{% url 'idea-star' idea.pk %}" aria-label="찜하기">
+        <span class="star-icon">{% if idea.pk in starred_ids %}★{% else %}☆{% endif %}</span>
+        <span class="star-count">{{ idea.star_count }}</span>
+      </button>
+    </div>
+    <div class="card-body">
+      <a href="{% url 'idea-detail' idea.pk %}" class="card-title">{{ idea.title }}</a>
+      <div class="interest">
+        <span>관심도</span>
+        <button type="button" class="interest-btn" data-url="{% url 'idea-interest' idea.pk %}" data-action="minus" aria-label="관심도 내리기">-</button>
+        <span class="interest-num">{{ idea.interest }}</span>
+        <button type="button" class="interest-btn" data-url="{% url 'idea-interest' idea.pk %}" data-action="plus" aria-label="관심도 올리기">+</button>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>등록된 아이디어가 없습니다.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% include "ideas/star_script.html" %}
+<script>
+  document.querySelectorAll('.interest-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      {% if user.is_authenticated %}
+      const formData = new FormData();
+      formData.append('action', btn.dataset.action);
+
+      fetch(btn.dataset.url, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+        body: formData,
+      })
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+          btn.parentElement.querySelector('.interest-num').textContent = data.interest;
+        });
+      {% else %}
+      location.href = "{% url 'login' %}?next={{ request.get_full_path|urlencode:'' }}";
+      {% endif %}
+    });
+  });
+</script>
+{% endblock %}
